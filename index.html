@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Galsen Noble — Du Galsen au monde." />
+  <title>Galsen Noble — Pour toujours</title>
+  <script src="theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="cursor"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Galsen Noble">
+      <img src="images/GNlogoremovednoir.png" alt="Galsen Noble logo">
+    </a>
+    <nav class="desktop-nav" aria-label="Navigation principale">
+      <a href="#shop">Boutique</a>
+      <a href="#shop">Collection</a>
+      <a href="#story">Notre histoire</a>
+      <a href="#lookbook">Galerie</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn search-btn" type="button" aria-label="Rechercher" aria-haspopup="dialog">⌕</button>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Activer le mode clair" aria-pressed="false">
+        <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle class="theme-icon-sun" cx="12" cy="12" r="4"/>
+          <path class="theme-icon-sun" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+          <path class="theme-icon-moon" d="M20.2 15.8A8.5 8.5 0 0 1 8.2 3.8 8.5 8.5 0 1 0 20.2 15.8Z"/>
+        </svg>
+      </button>
+      <button class="icon-btn cart-btn" type="button" aria-label="Panier, 0 article" aria-haspopup="dialog">
+        <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 9H6"/>
+          <circle cx="10" cy="20" r="1"/>
+          <circle cx="18" cy="20" r="1"/>
+        </svg>
+        <span aria-hidden="true">0</span>
+      </button>
+      <a class="outline-btn" href="#shop">Acheter</a>
+      <button class="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow">SÉNÉGAL · STREETWEAR · IDENTITÉ</p>
+        <h1 class="hero-title">Galsen Noble</h1>
+        <div class="hero-rule"><span>FOREVER</span></div>
+        <p class="hero-sub">L’élégance d’ici autrement</p>
+        <a class="gold-btn" href="#shop">Découvrir la collection <span>↗</span></a>
+      </div>
+      <a class="hero-scroll" href="#manifesto" aria-label="Défiler vers notre manifeste">DÉFILER POUR DÉCOUVRIR <span>↓</span></a>
+    </section>
+
+    <section id="manifesto" class="manifesto section-light">
+      <div class="manifesto-image image-placeholder">
+        <span>TENUE 01</span>
+        <img src="images/main.jpeg" alt="Tenue Galsen Noble vue de dos">
+      </div>
+      <div class="manifesto-copy">
+        <p class="eyebrow dark">NOTRE MANIFESTE</p>
+        <h2>Bien plus<br>que des<br>vêtements.</h2>
+        <div class="gold-line"></div>
+        <p>GALSEN NOBLE est bien plus qu’une marque.<br>
+        C’est une identité.<br>
+        Une culture.<br>
+        Un état d’esprit.</p>
+        <p class="signature">GALSEN NOBLE — IV EVER.</p>
+      </div>
+      <div class="manifesto-image image-placeholder image-flag" role="img" aria-label="Drapeau du Sénégal"></div>
+    </section>
+
+    <section id="shop" class="products section-dark">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">DERNIER DROP</p>
+          <h2>Découvrez nos articles</h2>
+        </div>
+        <a class="text-link" href="#shop">Voir tous les produits ↗</a>
+      </div>
+      <div class="product-grid">
+        <article class="product-card" tabindex="0" role="button" aria-label="Voir le bonnet Galsen Noble, 5 000 FCFA">
+          <div class="product-visual tee-white">
+            <div class="product-image-track" id="bonnet-gallery" role="region" aria-label="Photos du bonnet par couleur" tabindex="0">
+              <img src="images/dblebonnet.png" alt="Bonnet Galsen Noble noir et blanc" data-color="Noir">
+              <img src="images/titre.png" alt="Bonnet Galsen Noble noir" data-color="Noir">
+              <img src="images/bonnet bla.png" alt="Bonnet Galsen Noble blanc" data-color="Blanc">
+            </div>
+            <div class="product-gallery-controls" role="group" aria-label="Défilement des photos du bonnet">
+              <button class="product-gallery-prev" type="button" aria-label="Photo précédente" aria-controls="bonnet-gallery">←</button>
+              <button class="product-gallery-next" type="button" aria-label="Photo suivante" aria-controls="bonnet-gallery">→</button>
+            </div>
+          </div>
+          <div class="product-meta"><div><h3>Bonnet Galsen Noble</h3><p>Noir / Blanc</p></div><strong class="price-badge">5 000 FCFA</strong></div>
+          <span class="product-link">Voir le produit ↗</span>
+        </article>
+        <article class="product-card" tabindex="0" role="button" aria-label="Voir le t-shirt Galsen Noble, 7 000 FCFA">
+          <div class="product-visual tee-black">
+            <div class="product-image-track" id="tshirt-gallery" role="region" aria-label="Photos du t-shirt par couleur" tabindex="0">
+              <img src="images/tshir blanc.png" alt="T-shirt Galsen Noble blanc" data-color="Blanc">
+              <img src="images/tshirt bleu.png" alt="T-shirt Galsen Noble bleu" data-color="Bleu">
+              <img src="images/teuss noir.png" alt="T-shirt Galsen Noble noir" data-color="Noir">
+              <img src="images/rose tshirt.png" alt="T-shirt Galsen Noble rose" data-color="Rose">
+            </div>
+            <div class="product-gallery-controls" role="group" aria-label="Défilement des photos du t-shirt">
+              <button class="product-gallery-prev" type="button" aria-label="Photo précédente" aria-controls="tshirt-gallery">←</button>
+              <button class="product-gallery-next" type="button" aria-label="Photo suivante" aria-controls="tshirt-gallery">→</button>
+            </div>
+          </div>
+          <div class="product-meta"><div><h3>T-shirt Galsen Noble</h3><p>Bleu / Blanc / Noir / Rose</p></div><strong class="price-badge">7 000 FCFA</strong></div>
+          <span class="product-link">Voir le produit ↗</span>
+        </article>
+        <article class="product-card" tabindex="0" role="button" aria-label="Voir le sweat à capuche Galsen Noble, 25 000 FCFA">
+          <div class="product-visual hoodie">
+            <div class="product-image-track" id="hoodie-gallery" role="region" aria-label="Photos du sweat à capuche par couleur" tabindex="0">
+              <img src="images/pull.png" alt="Sweat à capuche Galsen Noble noir" data-color="Noir">
+              <img src="images/pullblack.png" alt="Sweat à capuche Galsen Noble noir" data-color="Noir">
+            </div>
+            <div class="product-gallery-controls" role="group" aria-label="Défilement des photos du sweat à capuche">
+              <button class="product-gallery-prev" type="button" aria-label="Photo précédente" aria-controls="hoodie-gallery">←</button>
+              <button class="product-gallery-next" type="button" aria-label="Photo suivante" aria-controls="hoodie-gallery">→</button>
+            </div>
+          </div>
+          <div class="product-meta"><div><h3>Sweat à capuche Galsen Noble</h3><p>Blanc / Noir / Bleu / Rose</p></div><strong class="price-badge">8 500 FCFA</strong></div>
+          <span class="product-link">Voir le produit ↗</span>
+        </article>
+        <article class="product-card" tabindex="0" role="button" aria-label="Voir le bonnet Galsen Noble blanc, 10 000 FCFA">
+          <div class="product-visual beanie">
+            <div class="product-image-track" id="beanie-gallery" role="region" aria-label="Photos du bonnet Galsen Noble" tabindex="0">
+              <img src="images/bag.png" alt="Bonnet Galsen Noble blanc" data-color="Blanc">
+              <img src="images/bag.png" alt="Bonnet Galsen Noble noir" data-color="Noir">
+            </div>
+            <div class="product-gallery-controls" role="group" aria-label="Défilement des photos du bonnet">
+              <button class="product-gallery-prev" type="button" aria-label="Photo précédente" aria-controls="beanie-gallery">←</button>
+              <button class="product-gallery-next" type="button" aria-label="Photo suivante" aria-controls="beanie-gallery">→</button>
+            </div>
+          </div>
+          <div class="product-meta"><div><h3>Sac a dos Galsen Noble</h3><p>Blanc</p></div><strong class="price-badge">8 000 FCFA</strong></div>
+          <span class="product-link">Voir le produit ↗</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="story" class="story">
+      <div class="story-overlay"></div>
+      <div class="story-content">
+        <p class="eyebrow">NOS ORIGINES</p>
+        <h2>Une identité d’ici,<br>une allure universelle.</h2>
+        <p>Née au Sénégal.<br>Façonnée pour le monde.</p>
+        <a class="outline-btn light" href="histoire.html">Notre histoire ↗</a>
+      </div>
+      <div class="story-location">DAKAR, SÉNÉGAL<br><span>14°43′N · 17°28′W</span></div>
+    </section>
+
+    <section id="lookbook" class="lookbook section-dark">
+      <header class="lookbook-heading">
+        <p class="eyebrow">NOTRE PREMIÈRE COLLECTION</p>
+        <h2>T-shirts Galsen Noble</h2>
+        <p>Une identité, une culture, un état d’esprit — du Galsen au monde, pour toujours.</p>
+      </header>
+      <div class="lookbook-controls" role="group" aria-label="Commandes du défilement automatique">
+        <button class="lookbook-toggle" type="button" aria-label="Mettre en pause le défilement automatique" aria-pressed="false">Ⅱ</button>
+      </div>
+      <div class="lookbook-carousel" role="group" aria-label="Galerie Lookbook avec défilement">
+        <button class="lookbook-arrow lookbook-prev" type="button" aria-label="Images précédentes" aria-controls="lookbook-gallery" disabled>←</button>
+        <div class="lookbook-track" id="lookbook-gallery" role="region" aria-label="Galerie Lookbook" tabindex="0">
+          <div class="look">
+            <img src="images/gcouple.jpeg" alt="Tenue Galsen Noble 1">
+            <span>01</span>
+          </div>
+          <div class="look">
+            <img src="images/trio.jpeg" alt="Tenue Galsen Noble 2">
+            <span>02</span>
+          </div>
+          <div class="look">
+            <img src="images/dija.jpeg" alt="Tenue Galsen Noble 3">
+            <span>03</span>
+          </div>
+          <div class="look">
+            <img src="images/maisha.jpeg" alt="Tenue Galsen Noble 4">
+            <span>04</span>
+          </div>
+          <div class="look">
+            <img src="images/oumou.jpeg" alt="Tenue Galsen Noble 5">
+            <span>05</span>
+          </div>
+          <div class="look">
+            <img src="images/crudite.jpeg" alt="Tenue Galsen Noble 6">
+            <span>06</span>
+          </div>
+          <div class="look">
+            <img src="images/main.jpeg" alt="Tenue Galsen Noble 7">
+            <span>07</span>
+          </div>
+          <div class="look">
+            <img src="images/fullblackk.jpeg" alt="Tenue Galsen Noble 8">
+            <span>08</span>
+          </div>
+          <div class="look">
+            <img src="images/flxer.jpeg" alt="Tenue Galsen Noble 9">
+            <span>09</span>
+          </div>
+          <div class="look">
+            <img src="images/couplea.jpeg" alt="Tenue Galsen Noble 10">
+            <span>10</span>
+          </div>
+          <div class="look">
+            <img src="images/julls.jpeg" alt="Tenue Galsen Noble 11">
+            <span>11</span>
+          </div>
+          <div class="look">
+            <img src="images/couple2.jpeg" alt="Tenue Galsen Noble 12">
+            <span>12</span>
+          </div>
+          <div class="look">
+            <img src="images/papa.jpeg" alt="Tenue Galsen Noble 13">
+            <span>13</span>
+          </div>
+          <div class="look">
+            <img src="images/bissap.jpeg" alt="Tenue Galsen Noble 14">
+            <span>14</span>
+          </div>
+          <div class="look">
+            <img src="images/ndiay.jpeg" alt="Tenue Galsen Noble 15">
+            <span>15</span>
+          </div>
+          <div class="look">
+            <img src="images/bissapp.jpeg" alt="Tenue Galsen Noble 16">
+            <span>16</span>
+          </div>
+        </div>
+        <button class="lookbook-arrow lookbook-next" type="button" aria-label="Images suivantes" aria-controls="lookbook-gallery">→</button>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="final-overlay"></div>
+      <div class="final-content">
+        <p class="eyebrow">PORTE TON IDENTITÉ.</p>
+        <div class="final-logo">Galsen Noble <small>— POUR TOUJOURS —</small></div>
+        <a class="gold-btn" href="mailto:galsennobleforever@gmail.com">Email ↗</a>
+        <a class="gold-btn" href="#shop">Acheter la collection ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <a href="#top">
+      <img src="images/GNlogoremovednoir.png" alt="Galsen Noble">
+      </a>
+      <p>Une identité d’ici, une allure universelle.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#shop">Boutique</a><a href="#shop">Collection</a><a href="#lookbook">Galerie</a><a href="#story">Notre histoire</a><a href="https://wa.me/221781656944" target="_blank" rel="noopener noreferrer">Contact</a>
+    </div>
+    <div class="footer-social">
+      <p>SUIVEZ-NOUS</p>
+      <div><a href="https://www.instagram.com/galsen_noble/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Instagram</a>
+           <a href="https://www.tiktok.com/@galsen_noble" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">TikTok</a>
+           <a href="https://www.snapchat.com/add/galsennoble" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Snapchat</a>
+           <a href="https://wa.me/221781656944" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
+      <p class="footer-social-feedback" role="status" aria-live="polite"></p>
+    </div>
+    <div class="footer-bottom"><span>© 2026 GALSEN NOBLE. Tous droits réservés. Réalisé par <a href="https://portfolio-w845.vercel.app/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Sidy shariff</a></span><span>Sénégal</span></div>
+  </footer>
+
+  <div class="mobile-menu">
+    <button class="close-menu" type="button" aria-label="Fermer le menu">×</button>
+    <a href="#shop">Boutique</a><a href="#shop">Collection</a><a href="#story">Notre histoire</a><a href="#lookbook">Galerie</a>
+  </div>
+
+  <div class="product-dialog" aria-hidden="true">
+    <div class="product-dialog-backdrop" data-close-product></div>
+    <section class="product-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="dialog-product-title">
+      <button class="product-dialog-close" type="button" aria-label="Fermer">×</button>
+      <img class="product-dialog-image" src="" alt="">
+      <div class="product-dialog-info">
+        <p class="eyebrow">DERNIER DROP</p>
+        <h2 id="dialog-product-title"></h2>
+        <div class="product-dialog-colors">
+          <p class="product-dialog-colors-title">Couleurs disponibles</p>
+          <div class="product-dialog-color-options" role="group" aria-label="Choisir une couleur"></div>
+        </div>
+        <p class="product-dialog-color"></p>
+        <strong class="product-dialog-price price-badge"></strong>
+        <p>Une pièce Galsen Noble, inspirée par le Sénégal et pensée pour le monde.</p>
+        <button class="gold-btn add-to-cart-btn" type="button">Ajouter au panier ↗</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="utility-dialog" aria-hidden="true">
+    <div class="utility-dialog-backdrop" data-close-utility></div>
+    <section class="utility-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="utility-dialog-title">
+      <button class="utility-dialog-close" type="button" aria-label="Fermer">×</button>
+      <h2 id="utility-dialog-title"></h2>
+      <div class="search-content" hidden>
+        <label for="product-search">Rechercher un produit</label>
+        <input id="product-search" type="search" placeholder="Ex. bonnet, t-shirt…">
+        <div class="search-results" aria-live="polite"></div>
+      </div>
+      <div class="cart-content" hidden>
+        <div class="cart-items" aria-live="polite"></div>
+        <div class="cart-total"></div>
+        <a class="gold-btn cart-checkout" href="https://wa.me/221781656944" data-whatsapp-number="221781656944" target="_blank" rel="noopener noreferrer">Commander sur WhatsApp ↗</a>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
