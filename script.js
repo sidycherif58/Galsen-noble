@@ -26,7 +26,7 @@ window.addEventListener('scroll',scheduleActiveNavigation,{passive:true});
 window.addEventListener('resize',scheduleActiveNavigation);
 updateActiveNavigation();
 
-const revealTargets=document.querySelectorAll('.manifesto-image,.manifesto-copy,.product-card,.story-content,.story-location,.lookbook-heading,.lookbook-controls,.lookbook-carousel,.final-content,.footer>*');
+const revealTargets=document.querySelectorAll('.manifesto-image,.manifesto-copy,.product-card,.story-content,.story-location,.lookbook-heading,.lookbook-controls,.lookbook-carousel,.final-content');
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){
   revealTargets.forEach(target=>target.classList.add('is-visible'));
 }else{
