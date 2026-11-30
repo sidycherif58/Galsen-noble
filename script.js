@@ -135,7 +135,7 @@ if(lookbookTrack&&lookbookPrevious&&lookbookNext&&lookbookToggle&&lookbookCarous
     lookbookTrack.style.scrollSnapType='none';
     const firstLook=originalLooks[0];
     const gap=parseFloat(getComputedStyle(lookbookTrack).columnGap)||0;
-    const secondsPerLook=1.5;
+    const secondsPerLook=2.1;
     const speed=(firstLook.getBoundingClientRect().width+gap)/secondsPerLook;
     const animate=timestamp=>{
       if(userPaused||pointerOverImages||focusWithinCarousel||document.hidden){
