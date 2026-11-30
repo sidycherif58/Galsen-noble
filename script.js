@@ -215,11 +215,17 @@ const dialogTitle=productDialog.querySelector('#dialog-product-title');
 const dialogColor=productDialog.querySelector('.product-dialog-color');
 const dialogColorOptions=productDialog.querySelector('.product-dialog-color-options');
 const dialogPrice=productDialog.querySelector('.product-dialog-price');
+const dialogAvailability=productDialog.querySelector('.product-dialog-availability');
 const dialogClose=productDialog.querySelector('.product-dialog-close');
 const addToCartButton=productDialog.querySelector('.add-to-cart-btn');
 let lastFocusedProduct=null;
 let activeProduct=null;
 const cartItems=[];
+const availabilityLabels={
+  'in-stock':'En stock',
+  'sold-out':'Épuisé',
+  'coming-soon':'Bientôt disponible'
+};
 const productColorSwatches={
   noir:'#171717',
   blanc:'#f5f5f5',
@@ -241,7 +247,8 @@ function openProduct(product){
   const title=product.querySelector('.product-meta h3');
   const color=product.querySelector('.product-meta p');
   const price=product.querySelector('.product-meta strong');
-  if(!image||!title||!color||!price){
+  const availability=product.dataset.availability;
+  if(!image||!title||!color||!price||!availabilityLabels[availability]){
     console.error('Impossible d’ouvrir la fiche produit : informations manquantes.');
     return;
   }
@@ -249,7 +256,7 @@ function openProduct(product){
   const availableColors=[...new Set(color.textContent.split('/').map(value=>value.trim()).filter(value=>productColorSwatches[value.toLocaleLowerCase('fr-FR')]))];
   const imageColor=image.dataset.color?image.dataset.color.toLocaleLowerCase('fr-FR'):'';
   const selectedColor=availableColors.find(value=>value.toLocaleLowerCase('fr-FR')===imageColor)||availableColors[0]||color.textContent.trim();
-  activeProduct={image:image.src,alt:image.alt,images:images.map(item=>({src:item.src,alt:item.alt,color:item.dataset.color})),gallery,title:title.textContent.trim(),color:selectedColor,price:price.textContent.trim(),amount:Number(price.textContent.replace(/[^\d]/g,''))};
+  activeProduct={image:image.src,alt:image.alt,images:images.map(item=>({src:item.src,alt:item.alt,color:item.dataset.color})),gallery,title:title.textContent.trim(),color:selectedColor,price:price.textContent.trim(),amount:Number(price.textContent.replace(/[^\d]/g,'')),availability};
   dialogImage.src=image.src;
   dialogImage.alt=image.alt;
   dialogTitle.textContent=title.textContent;
@@ -270,6 +277,10 @@ function openProduct(product){
     dialogColorOptions.append(option);
   });
   dialogPrice.textContent=price.textContent;
+  dialogAvailability.textContent=availabilityLabels[availability];
+  dialogAvailability.className=`product-dialog-availability product-availability is-${availability}`;
+  addToCartButton.disabled=availability!=='in-stock';
+  addToCartButton.textContent=availability==='in-stock'?'Ajouter au panier':availabilityLabels[availability];
   productDialog.classList.add('open');
   productDialog.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
@@ -346,7 +357,7 @@ document.querySelectorAll('.product-card').forEach(product=>{
 dialogClose.addEventListener('click',closeProduct);
 productDialog.querySelector('[data-close-product]').addEventListener('click',closeProduct);
 addToCartButton.addEventListener('click',()=>{
-  if(!activeProduct) return;
+  if(!activeProduct||activeProduct.availability!=='in-stock') return;
   cartItems.push({...activeProduct});
   updateCartCount();
   closeProduct();

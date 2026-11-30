@@ -88,7 +88,7 @@
         <a class="text-link" href="#shop">Voir tous les produits</a>
       </div>
       <div class="product-grid">
-        <article class="product-card" tabindex="0" role="button" aria-label="Voir le bonnet Galsen Noble, 5 000 FCFA">
+        <article class="product-card" data-availability="sold-out" tabindex="0" role="button" aria-label="Bonnet Galsen Noble, épuisé">
           <div class="product-visual tee-white">
             <div class="product-image-track" id="bonnet-gallery" role="region" aria-label="Photos du bonnet par couleur" tabindex="0">
               <img src="images/dblebonnet.png" alt="Bonnet Galsen Noble noir et blanc" data-color="Noir">
@@ -101,9 +101,10 @@
             </div>
           </div>
           <div class="product-meta"><div><h3>Bonnet Galsen Noble</h3><p>Noir / Blanc</p></div><strong class="price-badge">5 000 FCFA</strong></div>
+          <span class="product-availability is-sold-out">Épuisé</span>
           <span class="product-link">Voir le produit</span>
         </article>
-        <article class="product-card" tabindex="0" role="button" aria-label="Voir le t-shirt Galsen Noble, 7 000 FCFA">
+        <article class="product-card" data-availability="in-stock" tabindex="0" role="button" aria-label="T-shirt Galsen Noble, en stock">
           <div class="product-visual tee-black">
             <div class="product-image-track" id="tshirt-gallery" role="region" aria-label="Photos du t-shirt par couleur" tabindex="0">
               <img src="images/tshir blanc.png" alt="T-shirt Galsen Noble blanc" data-color="Blanc">
@@ -117,9 +118,10 @@
             </div>
           </div>
           <div class="product-meta"><div><h3>T-shirt Galsen Noble</h3><p>Bleu / Blanc / Noir / Rose</p></div><strong class="price-badge">7 000 FCFA</strong></div>
+          <span class="product-availability is-in-stock">En stock</span>
           <span class="product-link">Voir le produit</span>
         </article>
-        <article class="product-card" tabindex="0" role="button" aria-label="Voir le sweat à capuche Galsen Noble, 25 000 FCFA">
+        <article class="product-card" data-availability="coming-soon" tabindex="0" role="button" aria-label="Sweat à capuche Galsen Noble, bientôt disponible">
           <div class="product-visual hoodie">
             <div class="product-image-track" id="hoodie-gallery" role="region" aria-label="Photos du sweat à capuche par couleur" tabindex="0">
               <img src="images/pull.png" alt="Sweat à capuche Galsen Noble noir" data-color="Noir">
@@ -131,20 +133,22 @@
             </div>
           </div>
           <div class="product-meta"><div><h3>Sweat à capuche Galsen Noble</h3><p>Blanc / Noir / Bleu / Rose</p></div><strong class="price-badge">8 500 FCFA</strong></div>
+          <span class="product-availability is-coming-soon">Bientôt disponible</span>
           <span class="product-link">Voir le produit</span>
         </article>
-        <article class="product-card" tabindex="0" role="button" aria-label="Voir le bonnet Galsen Noble blanc, 10 000 FCFA">
+        <article class="product-card" data-availability="coming-soon" tabindex="0" role="button" aria-label="Sacoche Galsen Noble, bientôt disponible">
           <div class="product-visual beanie">
-            <div class="product-image-track" id="beanie-gallery" role="region" aria-label="Photos du bonnet Galsen Noble" tabindex="0">
-              <img src="images/bag.png" alt="Bonnet Galsen Noble blanc" data-color="Blanc">
-              <img src="images/bag.png" alt="Bonnet Galsen Noble noir" data-color="Noir">
+            <div class="product-image-track" id="bag-gallery" role="region" aria-label="Photos de la sacoche Galsen Noble" tabindex="0">
+              <img src="images/bag.png" alt="Sacoche Galsen Noble" data-color="Blanc">
+              <img src="images/bag.png" alt="Sacoche Galsen Noble" data-color="Noir">
             </div>
-            <div class="product-gallery-controls" role="group" aria-label="Défilement des photos du bonnet">
-              <button class="product-gallery-prev" type="button" aria-label="Photo précédente" aria-controls="beanie-gallery">←</button>
-              <button class="product-gallery-next" type="button" aria-label="Photo suivante" aria-controls="beanie-gallery">→</button>
+            <div class="product-gallery-controls" role="group" aria-label="Défilement des photos de la sacoche">
+              <button class="product-gallery-prev" type="button" aria-label="Photo précédente" aria-controls="bag-gallery">←</button>
+              <button class="product-gallery-next" type="button" aria-label="Photo suivante" aria-controls="bag-gallery">→</button>
             </div>
           </div>
-          <div class="product-meta"><div><h3>Sac a dos Galsen Noble</h3><p>Blanc</p></div><strong class="price-badge">8 000 FCFA</strong></div>
+          <div class="product-meta"><div><h3>Sacoche Galsen Noble</h3><p>Blanc / Noir</p></div><strong class="price-badge">8 000 FCFA</strong></div>
+          <span class="product-availability is-coming-soon">Bientôt disponible</span>
           <span class="product-link">Voir le produit</span>
         </article>
       </div>
@@ -293,6 +297,7 @@
         </div>
         <p class="product-dialog-color"></p>
         <strong class="product-dialog-price price-badge"></strong>
+        <p class="product-dialog-availability" role="status"></p>
         <p>Une pièce Galsen Noble, inspirée par le Sénégal et pensée pour le monde.</p>
         <button class="gold-btn add-to-cart-btn" type="button">Ajouter au panier ↗</button>
       </div>
