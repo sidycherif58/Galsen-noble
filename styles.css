@@ -379,3 +379,33 @@ html[data-theme="light"] .utility-dialog-close{color:var(--white);border-color:v
 html[data-theme="light"] .search-content label{color:#5b5852}
 html[data-theme="light"] .search-content input{background:#fff;border-color:#aaa;color:#171717}
 html[data-theme="light"] .search-result{background:#f4f1e9;color:#171717}
+@media (min-width:601px) and (max-width:900px){
+  .hero{min-height:560px}
+  .hero-content{justify-self:center;width:min(720px,90vw);margin:0 auto;text-align:center}
+  .hero h1.hero-title{max-width:100%;margin-inline:auto;font-size:clamp(72px,10vw,92px)!important;line-height:.98!important;white-space:normal;text-wrap:balance}
+  .hero .hero-content>.eyebrow{font-size:clamp(10px,1.4vw,13px);letter-spacing:.18em}
+  .hero-rule{justify-content:center}
+  .hero-sub{letter-spacing:.22em}
+  .products.section-dark{padding:82px 4vw}
+  .section-head{flex-direction:column;align-items:flex-start;gap:16px}
+  .products .section-head{margin-bottom:32px}
+  .section-head h2{font-size:clamp(38px,5.5vw,48px);line-height:.98}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .manifesto-image{min-height:clamp(320px,48vw,440px)}
+  .manifesto-copy{padding:clamp(48px,8vw,72px)}
+  .manifesto h2{font-size:clamp(56px,8vw,72px)}
+  .story{height:auto;min-height:520px;padding:64px 7vw}
+  .story-content{max-width:min(680px,78vw)}
+  .final-cta{height:auto;min-height:500px;padding:72px 24px}
+  .footer{gap:36px}
+  .brand-story-hero{min-height:clamp(580px,76svh,700px);padding:clamp(48px,7vw,72px)}
+  .brand-story-hero h1{font-size:clamp(64px,10vw,96px)}
+  .brand-story-article{width:min(90vw,940px)}
+  .brand-story-columns{gap:clamp(24px,5vw,56px);margin:64px 0}
+}
+@media (min-width:601px) and (max-width:760px){
+  .product-dialog{padding:16px;overflow-y:auto}
+  .product-dialog-panel{display:block;width:min(92vw,580px);max-height:calc(100vh - 32px);max-height:calc(100svh - 32px);overflow-y:auto}
+  .product-dialog-image{display:block;width:100%;height:clamp(220px,32svh,320px);min-height:0;max-height:320px;object-fit:contain}
+  .product-dialog-info{padding:28px}
+}
