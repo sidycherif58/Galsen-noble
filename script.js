@@ -223,7 +223,7 @@ let activeProduct=null;
 const cartItems=[];
 const productCatalogRecords=Object.freeze([
   Object.freeze({title:'Bonnet Galsen Noble',price:'5 000 FCFA',amount:5000,availability:'sold-out',colors:Object.freeze(['Noir','Blanc'])}),
-  Object.freeze({title:'T-shirt Galsen Noble',price:'7 000 FCFA',amount:7000,availability:'in-stock',colors:Object.freeze(['Bleu','Blanc','Noir','Rose'])}),
+  Object.freeze({title:'T-shirt Galsen Noble',price:'5 000 FCFA',amount:5000,availability:'in-stock',colors:Object.freeze(['Bleu','Blanc','Noir','Rose'])}),
   Object.freeze({title:'Sweat à capuche Galsen Noble',price:'8 500 FCFA',amount:8500,availability:'coming-soon',colors:Object.freeze(['Blanc','Noir','Bleu','Rose'])}),
   Object.freeze({title:'Sacoche Galsen Noble',price:'8 000 FCFA',amount:8000,availability:'coming-soon',colors:Object.freeze(['Blanc','Noir'])})
 ]);
