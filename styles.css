@@ -140,6 +140,8 @@ img{max-width:100%}
 .price-badge{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:7px 12px;border:1px solid rgba(185,155,98,.72);border-radius:999px;background:rgba(185,155,98,.12);box-shadow:0 4px 16px rgba(185,155,98,.22);color:var(--gold);font-size:12px;font-weight:600;line-height:1;white-space:nowrap}
 .product-meta .price-badge,.product-dialog-info .price-badge{font-size:12px;font-weight:600}
 .product-meta .price-badge{align-self:flex-start}
+.price-comparison{display:flex;align-items:center;gap:8px;align-self:flex-start}
+.price-comparison del{color:var(--muted);font-size:10px;white-space:nowrap}
 .product-card:hover .price-badge,.product-card:focus-visible .price-badge{border-color:var(--gold);box-shadow:0 6px 20px rgba(185,155,98,.32)}
 .product-dialog-close{position:absolute;z-index:2;top:12px;right:14px;width:42px;height:42px;background:rgba(0,0,0,.7);border:1px solid var(--line);color:#fff;font-size:28px;cursor:pointer}
 .product-dialog-close:focus-visible{outline:2px solid var(--gold)}
