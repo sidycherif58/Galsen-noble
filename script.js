@@ -223,7 +223,7 @@ let activeProduct=null;
 const cartItems=[];
 const productCatalogRecords=Object.freeze([
   Object.freeze({title:'Bonnet Galsen Noble',price:'5 000 FCFA',amount:5000,availability:'sold-out',colors:Object.freeze(['Noir','Blanc'])}),
-  Object.freeze({title:'T-shirt Galsen Noble',price:'5 000 FCFA',amount:5000,availability:'in-stock',colors:Object.freeze(['Bleu','Blanc','Noir','Rose'])}),
+  Object.freeze({title:'T-shirt Galsen Noble',price:'5 000 FCFA',amount:5000,availability:'in-stock',colors:Object.freeze(['Bleu','Blanc','Noir','Rose']),soldOutColors:Object.freeze(['Rose','Blanc','Noir'])}),
   Object.freeze({title:'Sweat à capuche Galsen Noble',price:'8 500 FCFA',amount:8500,availability:'coming-soon',colors:Object.freeze(['Blanc','Noir','Bleu','Rose'])}),
   Object.freeze({title:'Sacoche Galsen Noble',price:'8 000 FCFA',amount:8000,availability:'coming-soon',colors:Object.freeze(['Blanc','Noir'])})
 ]);
@@ -231,9 +231,10 @@ const productCatalog=new WeakMap();
 const productCards=[...document.querySelectorAll('.product-card')];
 const availabilityLabels={
   'in-stock':'En stock',
-  'sold-out':'Épuisé',
+  'sold-out':'Sold out',
   'coming-soon':'Bientôt disponible'
 };
+const isColorAvailable=(record,color)=>record.colors.includes(color)&&!(record.soldOutColors||[]).includes(color);
 productCards.forEach((card,index)=>{
   const record=productCatalogRecords[index];
   if(!record){
@@ -244,7 +245,7 @@ productCards.forEach((card,index)=>{
   const title=card.querySelector('.product-meta h3');
   const colors=card.querySelector('.product-meta p');
   const price=card.querySelector('.product-meta strong');
-  const availability=card.querySelector('.product-availability');
+  const availability=card.querySelector('.product-visual .product-availability');
   if(!title||!colors||!price||!availability){
     card.setAttribute('aria-disabled','true');
     console.error(`Produit ignoré : éléments de catalogue manquants pour « ${record.title} ».`);
@@ -252,11 +253,18 @@ productCards.forEach((card,index)=>{
   }
   productCatalog.set(card,record);
   title.textContent=record.title;
-  colors.textContent=record.colors.join(' / ');
+  const soldOutColors=record.soldOutColors||[];
+  const availableColors=record.colors.filter(color=>isColorAvailable(record,color));
+  colors.textContent=soldOutColors.length
+    ?`${availableColors.join(' / ')} disponible · Sold out : ${soldOutColors.join(' / ')}`
+    :record.colors.join(' / ');
   price.textContent=record.price;
   card.dataset.availability=record.availability;
-  card.setAttribute('aria-label',`${record.title}, ${availabilityLabels[record.availability]}${record.availability==='in-stock'?`, ${record.price}`:''}`);
-  availability.textContent=availabilityLabels[record.availability];
+  const availabilityText=availableColors.length&&soldOutColors.length
+    ?`Disponible : ${availableColors.join(', ')}`
+    :availabilityLabels[record.availability];
+  card.setAttribute('aria-label',`${record.title}, ${availabilityText}${record.availability==='in-stock'?`, ${record.price}`:''}`);
+  availability.textContent=availabilityText;
   availability.className=`product-availability is-${record.availability}`;
 });
 if(productCards.length!==productCatalogRecords.length){
@@ -286,33 +294,41 @@ function openProduct(product){
     return;
   }
   lastFocusedProduct=product;
-  const availableColors=record.colors.filter(value=>productColorSwatches[value.toLocaleLowerCase('fr-FR')]);
+  const availableColors=record.colors.filter(value=>productColorSwatches[value.toLocaleLowerCase('fr-FR')]&&isColorAvailable(record,value));
+  const displayColors=record.colors.filter(value=>productColorSwatches[value.toLocaleLowerCase('fr-FR')]);
   const imageColor=image.dataset.color?image.dataset.color.toLocaleLowerCase('fr-FR'):'';
   const selectedColor=availableColors.find(value=>value.toLocaleLowerCase('fr-FR')===imageColor)||availableColors[0]||record.colors.join(' / ');
-  activeProduct={record,image:image.src,alt:image.alt,images:images.map(item=>({src:item.src,alt:item.alt,color:item.dataset.color})),gallery,color:selectedColor};
-  dialogImage.src=image.src;
-  dialogImage.alt=image.alt;
+  const selectedImage=images.find(item=>item.dataset.color&&item.dataset.color.toLocaleLowerCase('fr-FR')===selectedColor.toLocaleLowerCase('fr-FR'))||image;
+  activeProduct={record,image:selectedImage.src,alt:selectedImage.alt,images:images.map(item=>({src:item.src,alt:item.alt,color:item.dataset.color})),gallery,color:selectedColor};
+  const selectedImageIndex=images.indexOf(selectedImage);
+  if(gallery&&selectedImageIndex>=0){
+    gallery.scrollTo({left:selectedImageIndex*gallery.clientWidth,behavior:'auto'});
+  }
+  dialogImage.src=selectedImage.src;
+  dialogImage.alt=selectedImage.alt;
   dialogTitle.textContent=record.title;
   dialogColor.textContent=availableColors.length?`Couleur choisie : ${selectedColor}`:record.colors.join(' / ');
   dialogColorOptions.replaceChildren();
-  availableColors.forEach(value=>{
+  displayColors.forEach(value=>{
     const option=document.createElement('button');
     option.type='button';
     option.className='product-color-option';
     option.dataset.color=value;
+    option.disabled=!isColorAvailable(record,value);
+    option.setAttribute('aria-label',option.disabled?`${value}, Sold out`:value);
     option.setAttribute('aria-pressed',String(value===selectedColor));
     const swatch=document.createElement('span');
     swatch.className='product-color-swatch';
     swatch.style.backgroundColor=productColorSwatches[value.toLocaleLowerCase('fr-FR')];
     const label=document.createElement('span');
-    label.textContent=value;
+    label.textContent=option.disabled?`${value} · Sold out`:value;
     option.append(swatch,label);
     dialogColorOptions.append(option);
   });
   dialogPrice.textContent=record.price;
   dialogAvailability.textContent=availabilityLabels[record.availability];
   dialogAvailability.className=`product-dialog-availability product-availability is-${record.availability}`;
-  addToCartButton.disabled=record.availability!=='in-stock';
+  addToCartButton.disabled=record.availability!=='in-stock'||!isColorAvailable(record,selectedColor);
   addToCartButton.textContent=record.availability==='in-stock'?'Ajouter au panier':availabilityLabels[record.availability];
   productDialog.classList.add('open');
   productDialog.setAttribute('aria-hidden','false');
@@ -325,6 +341,10 @@ dialogColorOptions.addEventListener('click',event=>{
   if(!option||!activeProduct) return;
   if(!activeProduct.record.colors.includes(option.dataset.color)){
     console.error('Couleur ignorée : elle ne figure pas dans le catalogue produit.');
+    return;
+  }
+  if(!isColorAvailable(activeProduct.record,option.dataset.color)){
+    console.error('Couleur ignorée : cette variante est sold out.');
     return;
   }
   activeProduct.color=option.dataset.color;
@@ -343,6 +363,8 @@ dialogColorOptions.addEventListener('click',event=>{
   dialogColorOptions.querySelectorAll('.product-color-option').forEach(button=>{
     button.setAttribute('aria-pressed',String(button===option));
   });
+  addToCartButton.disabled=activeProduct.record.availability!=='in-stock'||!isColorAvailable(activeProduct.record,activeProduct.color);
+  addToCartButton.textContent=addToCartButton.disabled?availabilityLabels[activeProduct.record.availability]:'Ajouter au panier';
 });
 
 function closeProduct(){
@@ -394,7 +416,7 @@ productCards.forEach(product=>{
 dialogClose.addEventListener('click',closeProduct);
 productDialog.querySelector('[data-close-product]').addEventListener('click',closeProduct);
 addToCartButton.addEventListener('click',()=>{
-  if(!activeProduct||activeProduct.record.availability!=='in-stock'||!activeProduct.record.colors.includes(activeProduct.color)) return;
+  if(!activeProduct||activeProduct.record.availability!=='in-stock'||!isColorAvailable(activeProduct.record,activeProduct.color)) return;
   cartItems.push({record:activeProduct.record,color:activeProduct.color});
   updateCartCount();
   closeProduct();
@@ -489,7 +511,7 @@ function updateCartCount(){
 }
 
 function renderCart(){
-  const validItems=cartItems.filter(item=>productCatalogRecords.includes(item.record)&&item.record.availability==='in-stock'&&item.record.colors.includes(item.color));
+  const validItems=cartItems.filter(item=>productCatalogRecords.includes(item.record)&&item.record.availability==='in-stock'&&isColorAvailable(item.record,item.color));
   if(validItems.length!==cartItems.length){
     console.error('Des articles non valides ont été retirés du panier.');
     cartItems.splice(0,cartItems.length,...validItems);
