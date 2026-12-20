@@ -223,8 +223,8 @@ let activeProduct=null;
 const cartItems=[];
 const productCatalogRecords=Object.freeze([
   Object.freeze({title:'Bonnet Galsen Noble',price:'5 000 FCFA',amount:5000,availability:'sold-out',colors:Object.freeze(['Noir','Blanc'])}),
-  Object.freeze({title:'T-shirt Galsen Noble',price:'5 000 FCFA',amount:5000,availability:'in-stock',colors:Object.freeze(['Bleu','Blanc','Noir','Rose']),soldOutColors:Object.freeze(['Rose','Blanc','Noir'])}),
-  Object.freeze({title:'Sweat à capuche Galsen Noble',price:'8 500 FCFA',amount:8500,availability:'coming-soon',colors:Object.freeze(['Blanc','Noir','Bleu','Rose'])}),
+  Object.freeze({title:'T-shirt Galsen Noble',price:'5 000 FCFA',amount:5000,availability:'sold-out',colors:Object.freeze(['Bleu','Blanc','Noir','Rose']),soldOutColors:Object.freeze(['Bleu','Blanc','Noir','Rose'])}),
+  Object.freeze({title:'Sweat à capuche Galsen Noble',price:'8 500 FCFA',amount:8500,availability:'coming-soon',colors:Object.freeze(['Blanc','Noir','Rose','Gris'])}),
   Object.freeze({title:'Sacoche Galsen Noble',price:'8 000 FCFA',amount:8000,availability:'coming-soon',colors:Object.freeze(['Blanc','Noir'])})
 ]);
 const productCatalog=new WeakMap();
@@ -255,9 +255,11 @@ productCards.forEach((card,index)=>{
   title.textContent=record.title;
   const soldOutColors=record.soldOutColors||[];
   const availableColors=record.colors.filter(color=>isColorAvailable(record,color));
-  colors.textContent=soldOutColors.length
+  colors.textContent=availableColors.length&&soldOutColors.length
     ?`${availableColors.join(' / ')} disponible · Sold out : ${soldOutColors.join(' / ')}`
-    :record.colors.join(' / ');
+    :soldOutColors.length
+      ?`Sold out : ${soldOutColors.join(' / ')}`
+      :record.colors.join(' / ');
   price.textContent=record.price;
   card.dataset.availability=record.availability;
   const availabilityText=availableColors.length&&soldOutColors.length
@@ -307,7 +309,7 @@ function openProduct(product){
   dialogImage.src=selectedImage.src;
   dialogImage.alt=selectedImage.alt;
   dialogTitle.textContent=record.title;
-  dialogColor.textContent=availableColors.length?`Couleur choisie : ${selectedColor}`:record.colors.join(' / ');
+  dialogColor.textContent=availableColors.length?`Couleur choisie : ${selectedColor}`:`Coloris épuisés : ${record.colors.join(' / ')}`;
   dialogColorOptions.replaceChildren();
   displayColors.forEach(value=>{
     const option=document.createElement('button');

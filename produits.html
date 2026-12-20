@@ -45,7 +45,7 @@
       <header class="catalogue-section-heading">
         <p class="eyebrow">LA COLLECTION</p>
         <h2 id="catalogue-tshirts-title">T-shirts</h2>
-        <p>Bleu disponible, trois coloris épuisés et une pièce unique Galsen Noble.</p>
+        <p>Tous les coloris sont épuisés. Seul le modèle unique reste disponible.</p>
       </header>
       <div class="catalogue-grid">
         <article class="catalogue-card">
@@ -64,14 +64,14 @@
         <article class="catalogue-card">
           <div class="catalogue-image">
             <img src="images/tshirt bleu.png" alt="T-shirt Galsen Noble bleu">
-            <span class="catalogue-status is-in-stock">En stock</span>
+            <span class="catalogue-status is-sold-out">Sold out</span>
           </div>
           <div class="catalogue-card-info">
             <p class="catalogue-color"><span class="catalogue-swatch swatch-blue"></span>Bleu</p>
             <h3>T-shirt Galsen Noble</h3>
             <p class="catalogue-description">Coloris bleu · Collection Galsen Noble</p>
             <div class="catalogue-price"><del>7 000 FCFA</del><strong>5 000 FCFA</strong></div>
-            <a class="catalogue-order" href="https://wa.me/221781656944?text=Bonjour%2C%20je%20souhaite%20commander%20le%20T-shirt%20Galsen%20Noble%20bleu." target="_blank" rel="noopener noreferrer">Commander</a>
+            <span class="catalogue-order catalogue-order-disabled" aria-disabled="true">Indisponible</span>
           </div>
         </article>
         <article class="catalogue-card">
@@ -120,25 +120,87 @@
       <header class="catalogue-section-heading">
         <p class="eyebrow">LES ESSENTIELS</p>
         <h2 id="catalogue-sweats-title">Sweats</h2>
-        <p>Les coloris annoncés pour le sweat à capuche.</p>
+        <p>Quatre coloris. Faites défiler les photos pour voir chaque sweat de dos et en duo.</p>
       </header>
-      <div class="catalogue-grid catalogue-grid-single">
+      <div class="catalogue-grid">
         <article class="catalogue-card">
           <div class="catalogue-image">
-            <img src="images/pull.png" alt="Sweat à capuche Galsen Noble noir">
+            <div class="product-image-track catalogue-image-track" id="hoodie-white-gallery" role="region" aria-label="Photos du sweat blanc : devant, en duo et de dos" tabindex="0">
+              <img src="images/hoodie-white-front.png" alt="Sweat à capuche Galsen Noble blanc, vue de face" data-color="Blanc">
+              <img src="images/hoodie-white-pair.png" alt="Sweat à capuche Galsen Noble blanc, vue de face et de dos" data-color="Blanc">
+              <img src="images/hoodie-white-back.png" alt="Sweat à capuche Galsen Noble blanc, vue de dos" data-color="Blanc">
+            </div>
             <span class="catalogue-status is-coming-soon">Bientôt disponible</span>
+            <div class="product-gallery-controls" role="group" aria-label="Défilement des photos du sweat blanc">
+              <button class="product-gallery-prev" type="button" aria-label="Photo précédente" aria-controls="hoodie-white-gallery">←</button>
+              <button class="product-gallery-next" type="button" aria-label="Photo suivante" aria-controls="hoodie-white-gallery">→</button>
+            </div>
+          </div>
+          <div class="catalogue-card-info">
+            <p class="catalogue-color"><span class="catalogue-swatch swatch-white"></span>Blanc</p>
+            <h3>Sweat à capuche Galsen Noble</h3>
+            <p class="catalogue-description">Coloris blanc · Photos de face et de dos</p>
+            <div class="catalogue-price"><strong>8 500 FCFA</strong></div>
+          </div>
+        </article>
+        <article class="catalogue-card">
+          <div class="catalogue-image">
+            <div class="product-image-track catalogue-image-track" id="hoodie-black-gallery" role="region" aria-label="Photos du sweat noir : devant, en duo et de dos" tabindex="0">
+              <img src="images/hoodie-black-front.png" alt="Sweat à capuche Galsen Noble noir, vue de face" data-color="Noir">
+              <img src="images/hoodie-black-pair.png" alt="Sweat à capuche Galsen Noble noir, vue de face et de dos" data-color="Noir">
+              <img src="images/hoodie-black-back.png" alt="Sweat à capuche Galsen Noble noir, vue de dos" data-color="Noir">
+            </div>
+            <span class="catalogue-status is-coming-soon">Bientôt disponible</span>
+            <div class="product-gallery-controls" role="group" aria-label="Défilement des photos du sweat noir">
+              <button class="product-gallery-prev" type="button" aria-label="Photo précédente" aria-controls="hoodie-black-gallery">←</button>
+              <button class="product-gallery-next" type="button" aria-label="Photo suivante" aria-controls="hoodie-black-gallery">→</button>
+            </div>
           </div>
           <div class="catalogue-card-info">
             <p class="catalogue-color"><span class="catalogue-swatch swatch-black"></span>Noir</p>
             <h3>Sweat à capuche Galsen Noble</h3>
-            <p class="catalogue-description">Coloris annoncés : blanc, noir, bleu et rose. Photo disponible : noir.</p>
+            <p class="catalogue-description">Coloris noir · Photos de face et de dos</p>
             <div class="catalogue-price"><strong>8 500 FCFA</strong></div>
-            <ul class="catalogue-variants" aria-label="Coloris annoncés pour le sweat">
-              <li><span class="catalogue-swatch swatch-white"></span>Blanc</li>
-              <li><span class="catalogue-swatch swatch-black"></span>Noir</li>
-              <li><span class="catalogue-swatch swatch-blue"></span>Bleu</li>
-              <li><span class="catalogue-swatch swatch-pink"></span>Rose</li>
-            </ul>
+          </div>
+        </article>
+        <article class="catalogue-card">
+          <div class="catalogue-image">
+            <div class="product-image-track catalogue-image-track" id="hoodie-pink-gallery" role="region" aria-label="Photos du sweat rose : devant, en duo et de dos" tabindex="0">
+              <img src="images/hoodie-pink-front.png" alt="Sweat à capuche Galsen Noble rose, vue de face" data-color="Rose">
+              <img src="images/hoodie-pink-pair.png" alt="Sweat à capuche Galsen Noble rose, vue de face et de dos" data-color="Rose">
+              <img src="images/hoodie-pink-back.png" alt="Sweat à capuche Galsen Noble rose, vue de dos" data-color="Rose">
+            </div>
+            <span class="catalogue-status is-coming-soon">Bientôt disponible</span>
+            <div class="product-gallery-controls" role="group" aria-label="Défilement des photos du sweat rose">
+              <button class="product-gallery-prev" type="button" aria-label="Photo précédente" aria-controls="hoodie-pink-gallery">←</button>
+              <button class="product-gallery-next" type="button" aria-label="Photo suivante" aria-controls="hoodie-pink-gallery">→</button>
+            </div>
+          </div>
+          <div class="catalogue-card-info">
+            <p class="catalogue-color"><span class="catalogue-swatch swatch-pink"></span>Rose</p>
+            <h3>Sweat à capuche Galsen Noble</h3>
+            <p class="catalogue-description">Coloris rose · Photos de face et de dos</p>
+            <div class="catalogue-price"><strong>8 500 FCFA</strong></div>
+          </div>
+        </article>
+        <article class="catalogue-card">
+          <div class="catalogue-image">
+            <div class="product-image-track catalogue-image-track" id="hoodie-gray-gallery" role="region" aria-label="Photos du sweat gris : devant, en duo et de dos" tabindex="0">
+              <img src="images/hoodie-gray-front.png" alt="Sweat à capuche Galsen Noble gris, vue de face" data-color="Gris">
+              <img src="images/hoodie-gray-pair.png" alt="Sweat à capuche Galsen Noble gris, vue de face et de dos" data-color="Gris">
+              <img src="images/hoodie-gray-back.png" alt="Sweat à capuche Galsen Noble gris, vue de dos" data-color="Gris">
+            </div>
+            <span class="catalogue-status is-coming-soon">Bientôt disponible</span>
+            <div class="product-gallery-controls" role="group" aria-label="Défilement des photos du sweat gris">
+              <button class="product-gallery-prev" type="button" aria-label="Photo précédente" aria-controls="hoodie-gray-gallery">←</button>
+              <button class="product-gallery-next" type="button" aria-label="Photo suivante" aria-controls="hoodie-gray-gallery">→</button>
+            </div>
+          </div>
+          <div class="catalogue-card-info">
+            <p class="catalogue-color"><span class="catalogue-swatch swatch-gray"></span>Gris</p>
+            <h3>Sweat à capuche Galsen Noble</h3>
+            <p class="catalogue-description">Coloris gris · Photos de face et de dos</p>
+            <div class="catalogue-price"><strong>8 500 FCFA</strong></div>
           </div>
         </article>
       </div>
@@ -203,5 +265,6 @@
     <a href="index.html#top">GALSEN NOBLE</a>
     <span>L’ÉLÉGANCE DE NOS RACINES.</span>
   </footer>
+  <script src="catalogue.js"></script>
 </body>
 </html>
